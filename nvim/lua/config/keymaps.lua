@@ -49,3 +49,45 @@ for _, key in ipairs({ "j", "k" }) do
     desc = "Move vertically, following indentation at line start",
   })
 end
+
+-----------------------------------------------------------------------------------------------
+--- since <leader> files/recent is broken I add this instead
+-----------------------------------------------------------------------------------------------
+vim.keymap.set("n", "<leader>fr", function()
+  local items = {}
+  for _, file in ipairs(vim.v.oldfiles) do
+    if vim.fn.filereadable(file) == 1 then
+      items[#items + 1] = { text = file, file = file }
+    end
+  end
+
+  Snacks.picker({
+    title = "Recent Files",
+    items = items,
+    format = "file",
+    matcher = { sort_empty = false },
+    sort = { fields = { "idx" } },
+  })
+end, { desc = "Recent Files (oldfiles)" })
+
+vim.keymap.set("n", "<leader>fR", function()
+  local cwd = vim.fs.normalize(vim.fn.getcwd())
+  local prefix = cwd:sub(-1) == "/" and cwd or (cwd .. "/")
+  local items = {}
+
+  for _, file in ipairs(vim.v.oldfiles) do
+    local path = vim.fs.normalize(vim.fn.fnamemodify(file, ":p"))
+    if vim.startswith(path, prefix) and vim.fn.filereadable(path) == 1 then
+      items[#items + 1] = { text = path, file = path }
+    end
+  end
+
+  Snacks.picker({
+    title = "Recent Files (cwd)",
+    cwd = cwd,
+    items = items,
+    format = "file",
+    matcher = { sort_empty = false },
+    sort = { fields = { "idx" } },
+  })
+end, { desc = "Recent Files (cwd, oldfiles)" })

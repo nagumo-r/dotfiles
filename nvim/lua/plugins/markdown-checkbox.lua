@@ -5,16 +5,16 @@ return {
       checkbox = {
         enabled = true,
         unchecked = { icon = "☐" },
-        checked = { icon = "☑ " },
+        checked = { icon = "☑" },
         custom = {
           cancelled = {
             raw = "[~]",
-            rendered = "✗ ",
+            rendered = "✗",
             highlight = "Comment",
           },
           forwarded = {
             raw = "[>]",
-            rendered = "→ ",
+            rendered = "→",
             highlight = "DiagnosticInfo",
           },
         },

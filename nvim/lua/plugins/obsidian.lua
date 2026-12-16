@@ -5,6 +5,9 @@ return {
     version = "*",
     ft = "markdown",
     opts = {
+      ui = {
+        enable = false,
+      },
       legacy_commands = false,
       templates = {
         folder = "template",
@@ -22,6 +25,10 @@ return {
         {
           name = "personal_windows",
           path = "/mnt/c/Users/td24442/Obsidian",
+        },
+        {
+          name = "ecmwf documents",
+          path = "/home/rnagumo/Documents/ecmwf_documentations",
         },
         --------------------------------------------------------
       },
